@@ -15,4 +15,17 @@ public class StringElement implements Element {
     public String toString() {
         return "\"" + value + "\"";
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        StringElement that = (StringElement) o;
+        return java.util.Objects.equals(that.value, value);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(value);
+    }
 }

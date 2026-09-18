@@ -1,6 +1,6 @@
 package by.intechs.practice.romanoff.parser;
 
-import by.intechs.practice.romanoff.SetParserException;
+import by.intechs.practice.romanoff.exceptions.SetParserException;
 import by.intechs.practice.romanoff.model.*;
 
 import java.util.*;
@@ -16,7 +16,7 @@ public final class RegexpParser implements IParser {
         String digit = "[0-9]";
         String letter = "[A-Za-z]";
         String symbol = "(" + letter + "|" + digit + ")";
-        String name = "(" + letter + "|(" + letter + symbol + "*))";
+        String name = "(" + letter + symbol + "*)";
         String number = "\\d+(\\.\\d+)?";
         String str = "\"[^\"]*\"";
 
@@ -80,22 +80,40 @@ public final class RegexpParser implements IParser {
             throw new SetParserException("Expected '{', got: " + open);
         }
         Set<Element> elements = new LinkedHashSet<>();
+        boolean needElement = true;
         while (pos[0] < tokens.size()) {
             String token = tokens.get(pos[0]).trim();
             if ("}".equals(token)) {
+                if (needElement && !elements.isEmpty()) {
+                    throw new SetParserException("Trailing comma before '}'");
+                }
                 pos[0]++;
                 return new ElementSet(elements);
             }
             if (",".equals(token)) {
+                if (needElement) {
+                    throw new SetParserException("Empty element after comma");
+                }
                 pos[0]++;
+                needElement = true;
                 continue;
             }
+            if (!needElement) {
+                throw new SetParserException("Expected ',' or '}' before: " + token);
+            }
             if ("{".equals(token)) {
-                elements.add(parseSet(tokens, pos));
+                ElementSet child = parseSet(tokens, pos);
+                if (!elements.add(child)) {
+                    throw new SetParserException("Duplicate element: " + child);
+                }
             } else {
-                elements.add(parseLeaf(token));
+                Element leaf = parseLeaf(token);
+                if (!elements.add(leaf)) {
+                    throw new SetParserException("Duplicate element: " + leaf);
+                }
                 pos[0]++;
             }
+            needElement = false;
         }
         throw new SetParserException("Unexpected end of input, expected '}'");
     }

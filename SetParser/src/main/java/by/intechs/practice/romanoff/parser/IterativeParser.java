@@ -1,6 +1,6 @@
 package by.intechs.practice.romanoff.parser;
 
-import by.intechs.practice.romanoff.SetParserException;
+import by.intechs.practice.romanoff.exceptions.SetParserException;
 import by.intechs.practice.romanoff.model.*;
 
 import java.util.LinkedHashSet;
@@ -76,6 +76,12 @@ public final class IterativeParser implements IParser {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     }
 
+    private static void addUnique(Set<Element> result, Element element) throws SetParserException {
+        if (!result.add(element)) {
+            throw new SetParserException("Duplicate element: " + element);
+        }
+    }
+
     private int parseNumber(String s, int i, Set<Element> result) throws SetParserException {
         int start = i;
         int dotCount = 0;
@@ -92,7 +98,7 @@ public final class IterativeParser implements IParser {
                 throw new SetParserException("Invalid symbol '" + next + "' after number at " + i);
             }
         }
-        result.add(new NumberElement(Double.parseDouble(s.substring(start, i))));
+        addUnique(result, new NumberElement(Double.parseDouble(s.substring(start, i))));
         return i - 1;
     }
 
@@ -107,7 +113,7 @@ public final class IterativeParser implements IParser {
                 throw new SetParserException("Invalid symbol '" + next + "' after identifier at " + i);
             }
         }
-        result.add(new IdentificatorElement(s.substring(start, i)));
+        addUnique(result, new IdentificatorElement(s.substring(start, i)));
         return i - 1;
     }
 
@@ -120,7 +126,7 @@ public final class IterativeParser implements IParser {
         if (i >= s.length()) {
             throw new SetParserException("Unclosed string starting at " + start);
         }
-        result.add(new StringElement(s.substring(start + 1, i)));
+        addUnique(result, new StringElement(s.substring(start + 1, i)));
         return i;
     }
 
@@ -136,7 +142,7 @@ public final class IterativeParser implements IParser {
         if (depth != 0) {
             throw new SetParserException("Unmatched braces starting at " + start);
         }
-        result.add(parse(s.substring(start, i)));
+        addUnique(result, parse(s.substring(start, i)));
         return i - 1;
     }
 }

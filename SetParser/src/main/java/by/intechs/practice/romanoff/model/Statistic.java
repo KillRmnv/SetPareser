@@ -33,17 +33,17 @@ public class Statistic {
 
     public static Statistic compute(ElementSet root) {
         int[] counts = new int[7];
-        traverse(root, 0, counts);
+        traverse(root, 0, counts, true);
         return new Statistic(counts[0], counts[1], counts[2],
                 counts[3], counts[4], counts[5], counts[6]);
     }
 
-    private static void traverse(ElementSet set, int depth, int[] counts) {
+    private static void traverse(ElementSet set, int depth, int[] counts, boolean isRoot) {
         int maxDepth = depth;
         for (Element el : set.getSetOfElements()) {
             if (el instanceof ElementSet child) {
                 counts[1]++;
-                traverse(child, depth + 1, counts);
+                traverse(child, depth + 1, counts, false);
                 if (counts[2] > maxDepth) maxDepth = counts[2];
             } else {
                 counts[0]++;
@@ -53,6 +53,6 @@ public class Statistic {
             }
         }
         if (maxDepth > counts[2]) counts[2] = maxDepth;
-        counts[5]++;
+        if (!isRoot) counts[5]++;
     }
 }
