@@ -1,5 +1,8 @@
 package by.intechs.practice.romanoff.parser;
 
-public interface IParser {
+import by.intechs.practice.romanoff.SetParserException;
+import by.intechs.practice.romanoff.model.ElementSet;
 
+public interface IParser {
+    ElementSet parse(String setString) throws SetParserException;
 }
