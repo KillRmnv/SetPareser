@@ -1,10 +1,9 @@
 package by.intechs.practice.romanoff;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        return;
-        }
-    }
+import by.intechs.practice.romanoff.io.CliInterface;
 
+public class Main {
+    public static void main(String[] args) {
+        new CliInterface().run();
+    }
+}

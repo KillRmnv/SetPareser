@@ -1,5 +1,7 @@
 package by.intechs.practice.romanoff.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -16,7 +18,26 @@ public class ElementSet implements Element {
 
     @Override
     public String toString() {
-        return "Set";
+        StringBuilder sb = new StringBuilder("Set");
+        appendChildren(sb, this, "");
+        return sb.toString();
+    }
+
+    private static void appendChildren(StringBuilder sb, ElementSet set, String prefix) {
+        List<Element> children = new ArrayList<>(set.setOfElements);
+        for (int i = 0; i < children.size(); i++) {
+            Element element = children.get(i);
+            boolean last = i == children.size() - 1;
+            sb.append('\n')
+                    .append(prefix)
+                    .append(last ? "└── " : "├── ");
+            if (element instanceof ElementSet childSet) {
+                sb.append("Set");
+                appendChildren(sb, childSet, prefix + (last ? "    " : "│   "));
+            } else {
+                sb.append(element);
+            }
+        }
     }
 
     @Override

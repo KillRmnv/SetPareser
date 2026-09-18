@@ -1,22 +1,22 @@
 package by.intechs.practice.romanoff.io;
 
-import java.io.File;
-import java.util.List;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Scanner;
 
-public class SetInputProcessor {
-    public static void readFromFile(File fileToRead){
+public final class SetInputProcessor {
 
+    private static final Scanner SCANNER = new Scanner(System.in);
+
+    private SetInputProcessor() {
     }
-    public static void readFromKeyboard(){
-        return;
-    }
-    public static void readFromStrings(String[] strings){
 
+    public static String readFromFile(String path) throws IOException {
+        return Files.readString(Path.of(path));
     }
-    public static void readFromString(String string){
 
-    }
-    public static void readFromStrings(List<String> strings){
-
+    public static String readFromKeyboard() {
+        return SCANNER.hasNextLine() ? SCANNER.nextLine() : null;
     }
 }

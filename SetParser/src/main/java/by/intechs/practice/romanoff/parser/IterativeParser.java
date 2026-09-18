@@ -78,7 +78,7 @@ public final class IterativeParser implements IParser {
 
     private static void addUnique(Set<Element> result, Element element) throws SetParserException {
         if (!result.add(element)) {
-            throw new SetParserException("Duplicate element: " + element);
+            throw new SetParserException("Duplicate element: " + (element instanceof ElementSet ? "Set" : element));
         }
     }
 

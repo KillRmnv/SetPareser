@@ -20,12 +20,12 @@ public final class RegexpParser implements IParser {
         String number = "\\d+(\\.\\d+)?";
         String str = "\"[^\"]*\"";
 
-        GRAMMAR.put("<цифра>", Pattern.compile(digit));
-        GRAMMAR.put("<буква>", Pattern.compile(letter));
-        GRAMMAR.put("<символ>", Pattern.compile(symbol));
-        GRAMMAR.put("<имя>", Pattern.compile(name));
-        GRAMMAR.put("<число>", Pattern.compile(number));
-        GRAMMAR.put("<строка>", Pattern.compile(str));
+        GRAMMAR.put("<digit>", Pattern.compile(digit));
+        GRAMMAR.put("<letter>", Pattern.compile(letter));
+        GRAMMAR.put("<symbol>", Pattern.compile(symbol));
+        GRAMMAR.put("<name>", Pattern.compile(name));
+        GRAMMAR.put("<number>", Pattern.compile(number));
+        GRAMMAR.put("<string>", Pattern.compile(str));
 
         String token = "\\s*(\\{|\\}|,|" + str + "|" + number + "|" + name + ")";
         ELEMENT = Pattern.compile(token);
@@ -104,7 +104,7 @@ public final class RegexpParser implements IParser {
             if ("{".equals(token)) {
                 ElementSet child = parseSet(tokens, pos);
                 if (!elements.add(child)) {
-                    throw new SetParserException("Duplicate element: " + child);
+                    throw new SetParserException("Duplicate element: Set");
                 }
             } else {
                 Element leaf = parseLeaf(token);
@@ -119,13 +119,13 @@ public final class RegexpParser implements IParser {
     }
 
     private Element parseLeaf(String token) throws SetParserException {
-        if (GRAMMAR.get("<число>").matcher(token).matches()) {
+        if (GRAMMAR.get("<number>").matcher(token).matches()) {
             return new NumberElement(Double.parseDouble(token));
         }
-        if (GRAMMAR.get("<строка>").matcher(token).matches()) {
+        if (GRAMMAR.get("<string>").matcher(token).matches()) {
             return new StringElement(token.substring(1, token.length() - 1));
         }
-        if (GRAMMAR.get("<имя>").matcher(token).matches()) {
+        if (GRAMMAR.get("<name>").matcher(token).matches()) {
             return new IdentificatorElement(token);
         }
         throw new SetParserException("Unrecognized element: " + token);
