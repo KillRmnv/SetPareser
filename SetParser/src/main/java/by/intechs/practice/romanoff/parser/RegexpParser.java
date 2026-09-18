@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 public final class RegexpParser implements IParser {
 
     private static final Map<String, Pattern> GRAMMAR = new HashMap<>();
-    private static final Pattern TOKEN;
+    private static final Pattern ELEMENT;
 
     static {
         String digit = "[0-9]";
@@ -28,7 +28,7 @@ public final class RegexpParser implements IParser {
         GRAMMAR.put("<строка>", Pattern.compile(str));
 
         String token = "\\s*(\\{|\\}|,|" + str + "|" + number + "|" + name + ")";
-        TOKEN = Pattern.compile(token);
+        ELEMENT = Pattern.compile(token);
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class RegexpParser implements IParser {
 
     private List<String> tokenize(String input) throws SetParserException {
         List<String> tokens = new ArrayList<>();
-        Matcher m = TOKEN.matcher(input);
+        Matcher m = ELEMENT.matcher(input);
         int lastEnd = 0;
         while (m.find()) {
             if (m.start() != lastEnd) {
