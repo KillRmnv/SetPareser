@@ -9,7 +9,7 @@ import by.intechs.practice.romanoff.parser.RegexpParser;
 
 import java.io.IOException;
 
-public class CliInterface implements UserInterface {
+public final class CliInterface implements UserInterface {
 
     private IParser parser = new RegexpParser();
 

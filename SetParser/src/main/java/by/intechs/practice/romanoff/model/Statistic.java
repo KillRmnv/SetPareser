@@ -2,7 +2,7 @@ package by.intechs.practice.romanoff.model;
 
 import java.util.Set;
 
-public class Statistic {
+public final class Statistic {
     private final int amountOfElements;
     private final int amountOfSubsets;
     private final int deepness;
